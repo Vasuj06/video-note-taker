@@ -1,0 +1,14 @@
+python-dotenv
+pydantic-settings
+loguru
+groq
+pinecone
+sentence-transformers
+openai-whisper
+yt-dlp
+ffmpeg-python
+langchain
+langchain-community
+tiktoken
+streamlit
+fpdf2
