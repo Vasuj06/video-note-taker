@@ -2,16 +2,25 @@ import streamlit as st
 
 
 def render_sidebar():
-    """
-    Renders the sidebar with project info and settings.
-    """
     with st.sidebar:
+        # Top — Branding
         st.image("https://img.icons8.com/fluency/96/video.png", width=60)
         st.title("Video Note Taker")
         st.markdown("---")
 
-        st.markdown("### ⚙️ Settings")
+        # Navigation — renamed and moved to top
+        st.markdown("### 🗂️ Menu")
+        page = st.radio(
+            "Menu",
+            options=["🏠 Home", "📋 Notes Viewer", "💬 Chat"],
+            label_visibility="collapsed"
+        )
+        st.session_state["page"] = page
 
+        st.markdown("---")
+
+        # Settings
+        st.markdown("### ⚙️ Settings")
         language = st.selectbox(
             "Output Language",
             options=["en", "auto"],
@@ -20,8 +29,9 @@ def render_sidebar():
         )
 
         st.markdown("---")
-        st.markdown("### 📊 Session Info")
 
+        # Session Info
+        st.markdown("### 📊 Session Info")
         if "video_name" in st.session_state:
             st.success(f"✅ Loaded: {st.session_state['video_name']}")
         else:

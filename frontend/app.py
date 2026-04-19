@@ -18,26 +18,27 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Hide default Streamlit page navigation
+st.markdown("""
+    <style>
+        [data-testid="stSidebarNav"] {display: none;}
+    </style>
+""", unsafe_allow_html=True)
+
 
 def main():
     # Render sidebar and get settings
     language = render_sidebar()
 
-    # Navigation
-    with st.sidebar:
-        st.markdown("### 🗂️ Navigation")
-        page = st.radio(
-            "Go to",
-            options=["🏠 Home", "📋 Notes Viewer", "💬 Chat"],
-            label_visibility="collapsed"
-        )
-
     # Route to pages
-    if page == "🏠 Home":
+    if "page" not in st.session_state:
+        st.session_state["page"] = "🏠 Home"
+
+    if st.session_state["page"] == "🏠 Home":
         render_home(language=language)
-    elif page == "📋 Notes Viewer":
+    elif st.session_state["page"] == "📋 Notes Viewer":
         render_notes_viewer()
-    elif page == "💬 Chat":
+    elif st.session_state["page"] == "💬 Chat":
         render_chat(language=language)
 
 
